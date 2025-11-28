@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PetHouse - AI Pet Adoption SPA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+   body {
+  background: #f5f5f7 url(https://img.freepik.com/premium-photo/group-pets-posing-together_604472-51697.jpg?w=2000) no-repeat center center fixed;
+  background-size: cover;
+  color: #222;
+}
+    }
+    /* Header & Nav */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #eee;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #ff7a59;
+    }
+    .nav a {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #333;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .nav a.active {
+      font-weight: 600;
+    }
+    .primary-btn,
+    .secondary-btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .primary-btn {
+      background: linear-gradient(135deg, #ff7a59, #ffb347);
+      color: #fff;
+    }
+    .primary-btn.small {
+      padding: 0.3rem 0.9rem;
+      font-size: 0.85rem;
+    }
+    .secondary-btn {
+      background: #fff;
+      border: 1px solid #ddd;
+      color: #333;
+    }
+    .primary-btn.full-width {
+      width: 100%;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 65vh;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-video {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(0,0,0,0.55), rgba(0,0,0,0.1));
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      text-align: center;
+      max-width: 600px;
+      padding: 0 1rem;
+    }
+    .hero-content h1 {
+      font-size: 2.3rem;
+      margin-bottom: 0.75rem;
+    }
+    .hero-content p {
+      font-size: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    .section {
+      padding: 2.5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-alt {
+      background: #fff;
+      border-radius: 1rem;
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+    .section-subtitle {
+      font-size: 1.25rem;
+      margin: 2rem 0 1rem;
+    }
+
+    /* Cards & Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img,
+    .card video {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 0.9rem 1rem 1rem;
+    }
+    .card-body h3 {
+      margin-bottom: 0.25rem;
+    }
+    .badges {
+      margin: 0.35rem 0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: #f3f3ff;
+      color: #555;
+      margin-right: 0.3rem;
+    }
+    .badge.primary {
+      background: rgba(255,122,89,0.08);
+      color: #ff7a59;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      padding: 0.5rem 0 0.5rem;
+    }
+    .step {
+      background: #fdfdfd;
+      border-radius: 0.9rem;
+      padding: 1rem;
+      border: 1px solid #f0f0f0;
+    }
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ff7a59;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Forms */
+    .form-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      margin-bottom: 1.5rem;
+    }
+    .form-row {
+      margin-bottom: 1rem;
+    }
+    .form-row label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #ddd;
+      font-size: 0.9rem;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #ff7a59;
+      box-shadow: 0 0 0 2px rgba(255,122,89,0.2);
+    }
+    .checkbox-row label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: auto;
+    }
+    .error {
+      display: block;
+      color: #c0392b;
+      font-size: 0.8rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .filters label {
+      font-size: 0.9rem;
+    }
+    .filters select {
+      margin-left: 0.3rem;
+    }
+
+    /* Info cards */
+    .info-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
+
+    /* Pet summary */
+    .pet-summary {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
+    .pet-summary img {
+      width: 200px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0.9rem;
+    }
+
+    /* Layout helpers */
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+      gap: 1.5rem;
+    }
+
+    .map-placeholder iframe {
+      width: 100%;
+      min-height: 220px;
+      border: 0;
+      border-radius: 0.9rem;
+    }
+
+    /* Assistant Panel */
+    .assistant-panel {
+      position: fixed;
+      right: 1rem;
+      bottom: 4rem;
+      width: 280px;
+      max-width: calc(100% - 2rem);
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+    }
+    .assistant-panel.hidden {
+      display: none;
+    }
+    .assistant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.9rem;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .assistant-header button {
+      border: none;
+      background: transparent;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .assistant-body {
+      padding: 0.8rem 0.9rem 0.9rem;
+      font-size: 0.85rem;
+    }
+    .assistant-body label {
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    .assistant-body select {
+      margin-top: 0.2rem;
+    }
+    .match-results {
+      margin-top: 0.6rem;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 0.85rem;
+    }
+
+    /* Floating button */
+    .floating-btn {
+      position: fixed;
+      right: 1.2rem;
+      bottom: 1.2rem;
+      z-index: 25;
+      background: #ff7a59;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.1rem;
+      box-shadow: 0 14px 35px rgba(0,0,0,0.25);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .main-footer {
+      padding: 1rem 1.5rem 1.4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    /* SPA sections */
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        height: 60vh;
+      }
+      .hero-content h1 {
+        font-size: 1.8rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+      }
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+      .pet-summary {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="main-header">
+  <div class="logo">PetHouse</div>
+  <nav class="nav">
+    <a href="#home" data-route="home" class="active">Home</a>
+    <a href="#pets" data-route="pets">Pets</a>
+    <a href="#about" data-route="about">About</a>
+    <a href="#contact" data-route="contact">Contact</a>
+    <a href="#adopt" data-route="adopt" class="primary-btn small">Adopt</a>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="assets/dog-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Adopt Love, Not Just a Pet</h1>
+      <p>Discover dogs, cats, and bunnies waiting for a forever home.</p>
+      <div class="hero-actions">
+        <button class="primary-btn" data-route="pets">View All Pets</button>
+        <button id="openMatchAssistant" class="secondary-btn">AI Pet Match</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Featured Pets</h2>
+    <div id="featuredPets" class="card-grid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <h2 class="section-title">How Adoption Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Browse Pets</h3>
+        <p>Explore our list of friendly pets and find your perfect match.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Meet & Connect</h3>
+        <p>Learn about their personality, needs, and lifestyle fit.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Adopt & Care</h3>
+        <p>Submit the adoption form and welcome a new family member.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- PETS PAGE -->
+<section id="pets" class="page">
+  <section class="section">
+    <h1 class="section-title">Browse Pets</h1>
+    <div class="filters">
+      <label>
+        Type:
+        <select id="filterType">
+          <option value="All">All</option>
+          <option value="Dog">Dog</option>
+          <option value="Cat">Cat</option>
+          <option value="Bunny">Bunny</option>
+        </select>
+      </label>
+
+      <label>
+        Age:
+        <select id="filterAge">
+          <option value="All">All</option>
+          <option value="young">&lt; 1 year</option>
+          <option value="adult">1–5 years</option>
+          <option value="senior">&gt; 5 years</option>
+        </select>
+      </label>
+
+      <label>
+        Energy:
+        <select id="filterEnergy">
+          <option value="All">All</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="petsGrid" class="card-grid">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+</section>
+
+<!-- ADOPT PAGE -->
+<section id="adopt" class="page">
+  <section class="section">
+    <h1 class="section-title">Adoption Form</h1>
+
+    <div id="selectedPetSummary" class="pet-summary">
+      <!-- Filled by JS -->
+    </div>
+
+    <form id="adoptionForm" class="form-card">
+      <div class="form-row">
+        <label>Full Name
+          <input type="text" id="fullName" required>
+        </label>
+        <span class="error" id="errorName"></span>
+      </div>
+
+      <div class="form-row">
+        <label>Email
+          <input type="email" id="email" required>
+        </label>
+        <span class="error" id="errorEmail"></span>
+      </div>
+
+      <div class="form-row">
+        <label>Phone
+          <input type="tel" id="phone" required>
+        </label>
+        <span class="error" id="errorPhone"></span>
+      </div>
+
+      <div class="form-row">
+        <label>Address
+          <textarea id="address" rows="3" required></textarea>
+        </label>
+        <span class="error" id="errorAddress"></span>
+      </div>
+
+      <div class="form-row">
+        <label>Preferred Pet
+          <select id="preferredPet"></select>
+        </label>
+        <span class="error" id="errorPet"></span>
+      </div>
+
+      <div class="form-row">
+        <label>Experience with pets
+          <select id="experience">
+            <option value="">Select</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Some experience</option>
+            <option value="expert">Very experienced</option>
+          </select>
+        </label>
+        <span class="error" id="errorExperience"></span>
+      </div>
+
+      <div class="form-row">
+        <label>Why do you want to adopt?
+          <textarea id="reason" rows="3"></textarea>
+        </label>
+      </div>
+
+      <div class="form-row checkbox-row">
+        <label>
+          <input type="checkbox" id="terms">
+          I agree to provide a safe and caring home.
+        </label>
+        <span class="error" id="errorTerms"></span>
+      </div>
+
+      <button type="submit" class="primary-btn full-width">Submit Application</button>
+    </form>
+
+    <div id="careTips" class="info-card"></div>
+
+    <div>
+      <h2 class="section-subtitle">You may also like</h2>
+      <div id="recommendedPets" class="card-grid"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+  <section class="section">
+    <h1 class="section-title">About PetHouse</h1>
+    <div class="info-card">
+      <p>PetHouse is a demo pet adoption platform that showcases a modern, AI-assisted adoption flow in a single-page website.</p>
+      <p>It includes responsive design, JavaScript filtering, basic AI-style recommendations, and form validation suitable for your portfolio.</p>
+    </div>
+  </section>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact" class="page">
+  <section class="section">
+    <h1 class="section-title">Contact Us</h1>
+    <div class="two-column">
+      <form class="form-card">
+        <div class="form-row">
+          <label>Name
+            <input type="text" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Email
+            <input type="email" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Message
+            <textarea rows="3" required></textarea>
+          </label>
+        </div>
+        <button type="submit" class="primary-btn full-width">Send Message</button>
+      </form>
+
+      <div class="info-card">
+        <h2>Visit Us</h2>
+        <p>PetHouse Shelter, Demo City, India.</p>
+        <p>Open: Mon–Sat, 10:00 AM – 6:00 PM.</p>
+        <div class="map-placeholder">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb="
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- THANK YOU MODAL (instead of separate page) -->
+<div id="thankYouModal" class="assistant-panel hidden" style="right:50%;transform:translateX(50%);max-width:360px;">
+  <div class="assistant-header">
+    <span>Thank You!</span>
+    <button onclick="document.getElementById('thankYouModal').classList.add('hidden')">&times;</button>
+  </div>
+  <div class="assistant-body">
+    <p>Your adoption application has been submitted successfully.</p>
+    <p>Our team will contact you soon with the next steps.</p>
+    <button class="secondary-btn full-width" data-route="pets">Back to Pets</button>
+  </div>
+</div>
+
+<footer class="main-footer">
+  <p>© 2025 PetHouse. All rights reserved.</p>
+</footer>
+
+<!-- AI Pet Match Assistant Panel -->
+<div id="matchAssistant" class="assistant-panel hidden">
+  <div class="assistant-header">
+    <span>Pet Match Assistant (AI-style)</span>
+    <button id="closeMatchAssistant">&times;</button>
+  </div>
+  <div class="assistant-body">
+    <label>
+      1. What type of home do you have?
+      <select id="homeType">
+        <option value="">Select</option>
+        <option value="apartment">Apartment</option>
+        <option value="house">House with yard</option>
+      </select>
+    </label>
+
+    <label>
+      2. How active are you?
+      <select id="activityLevel">
+        <option value="">Select</option>
+        <option value="low">Mostly indoors</option>
+        <option value="medium">Walks a few times a week</option>
+        <option value="high">Very active, daily walks/runs</option>
+      </select>
+    </label>
+
+    <label>
+      3. Do you have kids?
+      <select id="hasKids">
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+    </label>
+
+    <label>
+      4. Which pet type do you prefer?
+      <select id="preferredType">
+        <option value="">No strong preference</option>
+        <option value="Dog">Dog</option>
+        <option value="Cat">Cat</option>
+        <option value="Bunny">Bunny</option>
+      </select>
+    </label>
+
+    <button id="getMatchesBtn" class="primary-btn full-width">Get Matches</button>
+
+    <div id="matchResults" class="match-results"></div>
+  </div>
+</div>
+
+<button id="floatingAssistantBtn" class="floating-btn">AI Match</button>
+
+<script>
+  // SPA routing using hash [web:72][web:78]
+  const pages = document.querySelectorAll('.page');
+  const navLinks = document.querySelectorAll('[data-route]');
+
+  function setActivePage(route) {
+    pages.forEach(p => {
+      p.classList.toggle('active', p.id === route);
+    });
+    navLinks.forEach(a => {
+      if (a.tagName.toLowerCase() === 'a') {
+        a.classList.toggle('active', a.dataset.route === route);
+      }
+    });
+    // Special: when opening adopt, ensure dropdown is filled and summary is shown
+    if (route === 'adopt') {
+      renderSelectedPetSummary(currentSelectedPetId);
+      populatePreferredPetSelect(currentSelectedPetId);
+      const pet = pets.find(p => p.id === currentSelectedPetId) || pets[0];
+      renderCareTips(pet);
+      renderRecommendedPets(pet);
+    }
+  }
+
+  function handleRouteClick(e) {
+    const route = e.target.dataset.route;
+    if (!route) return;
+    e.preventDefault();
+    window.location.hash = route;
+  }
+
+  navLinks.forEach(link => link.addEventListener('click', handleRouteClick));
+
+  window.addEventListener('hashchange', () => {
+    const route = window.location.hash.replace('#', '') || 'home';
+    setActivePage(route);
+  });
+
+  // Pet data
+  const pets = [
+    {
+  id: 1,
+  name: "Bruno",
+  type: "Dog",
+  age: 2,
+  size: "Medium",
+  energy: "High",
+  temperament: ["Friendly", "Playful"],
+  kidsFriendly: true,
+  image: "https://cdn.britannica.com/75/234475-050-7D0C0D7E/Doberman-pinscher-dog.jpg"
+},
+
+    {
+  id: 2,
+  name: "Misty",
+  type: "Cat",
+  age: 4,
+  size: "Small",
+  energy: "Low",
+  temperament: ["Calm", "Affectionate"],
+  kidsFriendly: true,
+  image: "https://images.pexels.com/photos/1170986/pexels-photo-1170986.jpeg?cs=srgb&dl=adorable-animal-animal-photography-1170986.jpg&fm=jpg"
+},
+
+    {
+  id: 3,
+  name: "Snowball",
+  type: "Bunny",
+  age: 1,
+  size: "Small",
+  energy: "Medium",
+  temperament: ["Gentle", "Shy"],
+  kidsFriendly: false,
+  image: "https://tse3.mm.bing.net/th/id/OIP.5-hLeijT1xCxJGRrkBETtQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+},
+
+    {
+  id: 4,
+  name: "Rocky",
+  type: "Dog",
+  age: 6,
+  size: "Large",
+  energy: "Medium",
+  temperament: ["Loyal", "Protective"],
+  kidsFriendly: false,
+  image: "https://images.pexels.com/photos/350428/pexels-photo-350428.jpeg?cs=srgb&dl=adorable-animal-breed-350428.jpg&fm=jpg"
+}
+
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  let currentSelectedPetId = 1;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const route = window.location.hash.replace('#', '') || 'home';
+    setActivePage(route);
+    renderFeaturedPets();
+    initPetsPage();
+    initAdoptPage();
+    initAssistant();
+  });
+
+  // HOME featured
+  function renderFeaturedPets() {
+    const container = $("featuredPets");
+    if (!container) return;
+    const featured = pets.slice(0, 3);
+    container.innerHTML = featured.map(pet => `
+      <article class="card">
+        <img src="${pet.image}" alt="${pet.name}">
+        <div class="card-body">
+          <h3>${pet.name}</h3>
+          <p>${pet.type} • ${pet.age} year(s) • ${pet.size}</p>
+          <div class="badges">
+            ${pet.temperament.map(t => `<span class="badge">${t}</span>`).join("")}
+            <span class="badge primary">${pet.energy} energy</span>
+          </div>
+          <button class="secondary-btn" onclick="goToAdopt(${pet.id})">Adopt ${pet.name}</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function goToAdopt(petId) {
+    currentSelectedPetId = petId;
+    window.location.hash = 'adopt';
+  }
+
+  // PETS page
+  function initPetsPage() {
+    if (!$("petsGrid")) return;
+    $("filterType").addEventListener("change", renderPetsGrid);
+    $("filterAge").addEventListener("change", renderPetsGrid);
+    $("filterEnergy").addEventListener("change", renderPetsGrid);
+    renderPetsGrid();
+  }
+
+  function renderPetsGrid() {
+    const grid = $("petsGrid");
+    if (!grid) return;
+    const type = $("filterType").value;
+    const ageFilter = $("filterAge").value;
+    const energy = $("filterEnergy").value;
+    let filtered = pets.slice();
+
+    if (type !== "All") {
+      filtered = filtered.filter(p => p.type === type);
+    }
+    if (ageFilter !== "All") {
+      filtered = filtered.filter(p => {
+        if (ageFilter === "young") return p.age < 1;
+        if (ageFilter === "adult") return p.age >= 1 && p.age <= 5;
+        if (ageFilter === "senior") return p.age > 5;
+        return true;
+      });
+    }
+    if (energy !== "All") {
+      filtered = filtered.filter(p => p.energy === energy);
+    }
+
+    if (!filtered.length) {
+      grid.innerHTML = "<p>No pets match your filters. Try changing the options.</p>";
+      return;
+    }
+
+    grid.innerHTML = filtered.map(pet => `
+      <article class="card">
+        <img src="${pet.image}" alt="${pet.name}">
+        <div class="card-body">
+          <h3>${pet.name}</h3>
+          <p>${pet.type} • ${pet.age} year(s) • ${pet.size}</p>
+          <div class="badges">
+            ${pet.temperament.map(t => `<span class="badge">${t}</span>`).join("")}
+            <span class="badge primary">${pet.energy} energy</span>
+          </div>
+          <button class="primary-btn" onclick="goToAdopt(${pet.id})">Adopt</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // ADOPT page
+  function initAdoptPage() {
+    if (!$("adoptionForm")) return;
+    populatePreferredPetSelect(currentSelectedPetId);
+    renderSelectedPetSummary(currentSelectedPetId);
+
+    $("adoptionForm").addEventListener("submit", handleAdoptionSubmit);
+
+    $("preferredPet").addEventListener("change", (e) => {
+      const id = parseInt(e.target.value, 10);
+      currentSelectedPetId = id;
+      const pet = pets.find(p => p.id === id);
+      if (pet) {
+        renderCareTips(pet);
+        renderSelectedPetSummary(id);
+        renderRecommendedPets(pet);
+      }
+    });
+
+    const selPet = pets.find(p => p.id === currentSelectedPetId) || pets[0];
+    renderCareTips(selPet);
+    renderRecommendedPets(selPet);
+  }
+
+  function populatePreferredPetSelect(preselectId) {
+    const select = $("preferredPet");
+    if (!select) return;
+    select.innerHTML = pets.map(p =>
+      `<option value="${p.id}" ${p.id === preselectId ? "selected" : ""}>${p.name} (${p.type})</option>`
+    ).join("");
+  }
+
+  function renderSelectedPetSummary(petId) {
+    const container = $("selectedPetSummary");
+    if (!container) return;
+    const pet = pets.find(p => p.id === petId) || pets[0];
+    container.innerHTML = `
+      <img src="${pet.image}" alt="${pet.name}">
+      <div>
+        <h2>${pet.name}</h2>
+        <p>${pet.type} • ${pet.age} year(s) • ${pet.size}</p>
+        <p>Temperament: ${pet.temperament.join(", ")}</p>
+        <p>Kids friendly: ${pet.kidsFriendly ? "Yes" : "Prefer adults"}</p>
+      </div>
+    `;
+  }
+
+  function handleAdoptionSubmit(e) {
+    e.preventDefault();
+    clearErrors();
+
+    const fullName = $("fullName").value.trim();
+    const email = $("email").value.trim();
+    const phone = $("phone").value.trim();
+    const address = $("address").value.trim();
+    const preferredPet = $("preferredPet").value;
+    const experience = $("experience").value;
+    const terms = $("terms").checked;
+
+    let valid = true;
+
+    if (!fullName) {
+      $("errorName").textContent = "Name is required.";
+      valid = false;
+    }
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
+      $("errorEmail").textContent = "Enter a valid email.";
+      valid = false;
+    }
+    if (!phone || phone.length < 8) {
+      $("errorPhone").textContent = "Enter a valid phone number.";
+      valid = false;
+    }
+    if (!address) {
+      $("errorAddress").textContent = "Address is required.";
+      valid = false;
+    }
+    if (!preferredPet) {
+      $("errorPet").textContent = "Select a pet.";
+      valid = false;
+    }
+    if (!experience) {
+      $("errorExperience").textContent = "Select your experience level.";
+      valid = false;
+    }
+    if (!terms) {
+      $("errorTerms").textContent = "You must agree to the terms.";
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    $("thankYouModal").classList.remove("hidden");
+  }
+
+  function clearErrors() {
+    ["errorName","errorEmail","errorPhone","errorAddress","errorPet","errorExperience","errorTerms"].forEach(id => {
+      if ($(id)) $(id).textContent = "";
+    });
+  }
+
+  function renderCareTips(pet) {
+    const container = $("careTips");
+    if (!container) return;
+    let tip = "";
+    if (pet.type === "Dog") {
+      if (pet.age <= 2) {
+        tip = "Young dogs need consistent training and at least 45–60 minutes of daily exercise, plus chew toys and regular vet checkups.";
+      } else {
+        tip = "Adult dogs enjoy daily walks, mental stimulation with games, and regular grooming. Keep vaccinations and parasite control up to date.";
+      }
+    } else if (pet.type === "Cat") {
+      tip = "Cats prefer calm environments with clean litter boxes, scratching posts, and daily interactive play sessions.";
+    } else if (pet.type === "Bunny") {
+      tip = "Bunnies need safe indoor space, fresh hay and vegetables, and gentle handling. Keep cables and toxic plants out of reach.";
+    }
+    container.innerHTML = `
+      <h2 class="section-subtitle">Care Tips for ${pet.name}</h2>
+      <p>${tip}</p>
+    `;
+  }
+
+  function renderRecommendedPets(basePet) {
+    const container = $("recommendedPets");
+    if (!container) return;
+    const related = pets.filter(
+      p =>
+        p.id !== basePet.id &&
+        (p.type === basePet.type ||
+         p.temperament.some(t => basePet.temperament.includes(t)))
+    );
+    if (!related.length) {
+      container.innerHTML = "<p>No similar pets available right now.</p>";
+      return;
+    }
+    container.innerHTML = related.map(pet => `
+      <article class="card">
+        <img src="${pet.image}" alt="${pet.name}">
+        <div class="card-body">
+          <h3>${pet.name}</h3>
+          <p>${pet.type} • ${pet.age} year(s)</p>
+          <button class="secondary-btn" onclick="goToAdopt(${pet.id})">View</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // AI assistant
+  function initAssistant() {
+    const panel = $("matchAssistant");
+    const openBtn = $("openMatchAssistant");
+    const closeBtn = $("closeMatchAssistant");
+    const floatingBtn = $("floatingAssistantBtn");
+    const getMatchesBtn = $("getMatchesBtn");
+
+    if (!panel) return;
+    const open = () => panel.classList.remove("hidden");
+    const close = () => panel.classList.add("hidden");
+
+    if (openBtn) openBtn.addEventListener("click", open);
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    if (floatingBtn) floatingBtn.addEventListener("click", open);
+    if (getMatchesBtn) getMatchesBtn.addEventListener("click", showMatches);
+  }
+
+  function showMatches() {
+    const homeType = $("homeType").value;
+    const activityLevel = $("activityLevel").value;
+    const hasKids = $("hasKids").value;
+    const preferredType = $("preferredType").value;
+    const container = $("matchResults");
+
+    if (!homeType || !activityLevel || !hasKids) {
+      container.innerHTML = "<p>Please answer all questions to get your matches.</p>";
+      return;
+    }
+
+    const scored = pets.map(pet => {
+      let score = 0;
+      if (!preferredType || pet.type === preferredType) score += 2;
+      if (homeType === "apartment" && pet.size === "Small") score += 2;
+      if (homeType === "house" && pet.size !== "Small") score += 2;
+      if (activityLevel === "low" && pet.energy === "Low") score += 2;
+      if (activityLevel === "medium" && pet.energy === "Medium") score += 2;
+      if (activityLevel === "high" && pet.energy === "High") score += 2;
+      if (hasKids === "yes" && pet.kidsFriendly) score += 2;
+      if (hasKids === "no") score += 1;
+      return { ...pet, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const top = scored.slice(0, 3);
+
+    container.innerHTML = top.map((pet, index) => {
+      let label = "Consider";
+      if (index === 0) label = "Best Match";
+      else if (index === 1) label = "Good Match";
+      return `
+        <div class="info-card" style="margin-bottom:0.5rem;">
+          <strong>${label}: ${pet.name}</strong>
+          <p>${pet.type} • ${pet.age} year(s) • ${pet.size}</p>
+          <p>Energy: ${pet.energy} | Kids: ${pet.kidsFriendly ? "Yes" : "Prefer adults"}</p>
+          <button class="secondary-btn" data-route="pets" onclick="window.location.hash='pets'">View profile</button>
+          <button class="primary-btn small" onclick="goToAdopt(${pet.id})">Adopt</button>
+        </div>
+      `;
+    }).join("");
+  }
+</script>
+</body>
+</html>
